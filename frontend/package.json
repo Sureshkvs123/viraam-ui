@@ -1,0 +1,8 @@
+{
+  "name": "viraam-preview-launcher",
+  "private": true,
+  "description": "Launches the VIRAAM demo index (apps/demo) for the hosted preview. Not part of the pnpm workspace.",
+  "scripts": {
+    "start": "cd ../apps/demo && VIRAAM_PREVIEW=1 node ../../node_modules/vite/bin/vite.js --host 0.0.0.0 --port 3000 --strictPort"
+  }
+}

@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Serif+Telugu:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { @apply bg-paper font-sans text-body text-ink; }
+  :focus-visible { outline: 3px solid #0A0A0A; outline-offset: 3px; border-radius: 10px; }
+  .bg-ink :focus-visible, .on-dark :focus-visible { outline-color: #fff; }
+  ::selection { background: #0A0A0A; color: #fff; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer utilities {
+  .hatch { background-image: repeating-linear-gradient(135deg, rgba(10,10,10,0.55) 0 1.5px, transparent 1.5px 7px); }
+  .hatch-light { background-image: repeating-linear-gradient(135deg, rgba(10,10,10,0.18) 0 1.5px, transparent 1.5px 8px); }
+  .hatch-white { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.35) 0 1.5px, transparent 1.5px 7px); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .grain { background-image: radial-gradient(rgba(10,10,10,0.05) 1px, transparent 1px); background-size: 4px 4px; }
+}
+
+.caret { animation: v-blink 1s steps(1) infinite; }
+@keyframes v-blink { 50% { opacity: 0; } }
+.rise { animation: v-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes v-rise { from { opacity: 0; transform: translateY(14px); } }
+.fade { animation: v-fade 0.4s ease both; }
+@keyframes v-fade { from { opacity: 0; } }
+.breathe { animation: v-breathe 4s ease-in-out infinite; }
+@keyframes v-breathe { 50% { transform: scale(1.06); } }
+.ping-dot { animation: v-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes v-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.scanline { animation: v-scan 2.2s ease-in-out infinite alternate; }
+@keyframes v-scan { from { transform: translateY(0); } to { transform: translateY(15rem); } }
+.spin-slow { animation: spin 2.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
